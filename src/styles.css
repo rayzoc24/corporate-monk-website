@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #F7F5F0;
+  --color-charcoal: #242424;
+  --color-muted: #747474;
+  --color-tendency: #7895B8;
+  --color-situation: #C49A59;
+  --color-emotion: #C98C99;
+
+  --font-heading: "Manrope", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-quote: "Playfair Display", serif;
+}
+
+@layer base {
+  body {
+    @apply bg-ivory font-body text-charcoal antialiased;
+    margin: 0;
+    min-width: 320px;
+  }
+
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline-style: solid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
