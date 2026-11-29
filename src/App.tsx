@@ -3,7 +3,9 @@ import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { Footer } from "./components/layout/Footer";
 import { Navbar } from "./components/layout/Navbar";
 import { navItems } from "./data/site";
+import { Home } from "./pages/Home";
 import { NotFound } from "./pages/NotFound";
+import { Philosophy } from "./pages/Philosophy";
 import { PlaceholderPage } from "./pages/PlaceholderPage";
 
 function ScrollToTop() {
@@ -21,7 +23,15 @@ function PageRoutes() {
     <Routes>
       {navItems.map((item) => (
         <Route
-          element={<PlaceholderPage title={item.label} />}
+          element={
+            item.href === "/" ? (
+              <Home />
+            ) : item.href === "/philosophy" ? (
+              <Philosophy />
+            ) : (
+              <PlaceholderPage title={item.label} />
+            )
+          }
           key={item.href}
           path={item.href}
         />
@@ -41,7 +51,7 @@ export default function App() {
       >
         Skip to content
       </a>
-      <div className="flex min-h-screen flex-col">
+      <div className="flex min-h-screen flex-col overflow-x-clip">
         <Navbar />
         <main className="flex-1" id="main-content" tabIndex={-1}>
           <PageRoutes />
