@@ -2,6 +2,7 @@
 
 @theme {
   --color-ivory: #F7F5F0;
+  --color-paper: #FBF4E8;
   --color-charcoal: #242424;
   --color-muted: #747474;
   --color-tendency: #7895B8;
@@ -14,6 +15,10 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply bg-ivory font-body text-charcoal antialiased;
     margin: 0;
@@ -27,6 +32,24 @@
 
   :focus-visible {
     outline-style: solid;
+  }
+}
+
+@layer components {
+  .dimension-card {
+    transition: border-color 180ms ease, transform 180ms ease;
+  }
+}
+
+@media (hover: hover) {
+  .dimension-card:hover {
+    border-color: var(--dimension-accent);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .dimension-card:hover {
+    transform: translateY(-0.25rem);
   }
 }
 
