@@ -8,6 +8,9 @@ This repository contains the website, which introduces the **Coherence** framewo
 
 ## Features
 - Interactive diagrams of the relationship between tendencies, situations and emotions
+- The Framework page uses a responsive SVG Venn diagram: Tendencies, Situations and Emotions overlap, Karma sits at their shared centre, and Consciousness surrounds them as an observing ring
+- Framework components can be selected in the diagram or from the five-button selector; selection updates the existing detail panel, with keyboard support and reduced-motion handling
+- Pairwise overlap labels are marked as draft and appear only on wider screens
 - Demo assessment driven by an editable questions file
 - Early-access and contact forms with validation
 - Responsive, accessible layout
