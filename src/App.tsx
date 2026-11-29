@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { Footer } from "./components/layout/Footer";
 import { Navbar } from "./components/layout/Navbar";
 import { navItems } from "./data/site";
+import { Framework } from "./pages/Framework";
 import { Home } from "./pages/Home";
 import { NotFound } from "./pages/NotFound";
 import { Philosophy } from "./pages/Philosophy";
@@ -28,6 +29,8 @@ function PageRoutes() {
               <Home />
             ) : item.href === "/philosophy" ? (
               <Philosophy />
+            ) : item.href === "/framework" ? (
+              <Framework />
             ) : (
               <PlaceholderPage title={item.label} />
             )
