@@ -119,6 +119,120 @@ export const homeContent = {
 export type Dimension = (typeof homeContent.dimensions)[number];
 
 // DRAFT: for founder review
+export const frameworkContent = {
+  pageTitle: "The Framework",
+  metaDescription:
+    "Explore the five connected components in the Coherence framework, which is under development.",
+  heading: "Understanding the individual in context.",
+  intro:
+    "Five connected components describe how a person meets the world. Select any one to see how it relates to the others.",
+  diagramDescription:
+    "A Karma ring surrounds three petals: Tendencies, Situations and Emotions. Consciousness sits at their centre.",
+  componentNames: {
+    tendencies: "Tendencies",
+    situations: "Situations",
+    emotions: "Emotions",
+    consciousness: "Consciousness",
+    karma: "Karma",
+  },
+  components: {
+    tendencies: {
+      title: "Tendencies: The Individual",
+      explanation:
+        "The inclinations, values, beliefs and preferences a person brings with them.",
+      examples: [
+        "creativity",
+        "responsibility",
+        "fairness",
+        "independence",
+        "learning",
+        "leadership",
+      ],
+      relates:
+        "Shaped and tested by situations. Colours the emotions that arise. Made visible through consciousness.",
+      related: ["situations", "emotions", "consciousness"],
+    },
+    situations: {
+      title: "Situations: The Environment",
+      explanation:
+        "The circumstances, experiences and settings a person encounters.",
+      examples: [
+        "success and failure",
+        "recognition and criticism",
+        "conflict and cooperation",
+        "uncertainty and change",
+        "responsibility and authority",
+      ],
+      relates:
+        "Tests tendencies. Triggers emotions. Changes over time, and is changed by action.",
+      related: ["tendencies", "emotions", "karma"],
+    },
+    emotions: {
+      title: "Emotions: The Experience",
+      explanation:
+        "The internal responses that arise when tendencies meet situations.",
+      examples: [
+        "satisfaction",
+        "frustration",
+        "belonging",
+        "disappointment",
+        "motivation",
+        "insecurity",
+      ],
+      relates:
+        "Arise where tendencies meet situations. Signal what matters. Observed by consciousness.",
+      related: ["tendencies", "situations", "consciousness"],
+    },
+    consciousness: {
+      title: "Consciousness: The Observer",
+      explanation:
+        "The capacity to notice what is happening between tendencies, situations and emotions, and to pause before responding.",
+      examples: [
+        "noticing a reaction",
+        "naming an emotion",
+        "questioning an assumption",
+        "choosing a response",
+      ],
+      relates:
+        "Observes tendencies, situations and emotions. Shapes the action that follows.",
+      related: ["tendencies", "situations", "emotions", "karma"],
+    },
+    karma: {
+      title: "Karma: The Expression",
+      explanation:
+        "The action through which the interaction of the other four is expressed: what we do, and how we do it.",
+      examples: [
+        "a decision",
+        "a conversation",
+        "a boundary",
+        "a change of course",
+      ],
+      relates:
+        "Expresses the interaction of all four. Changes the situations we meet next.",
+      related: ["consciousness", "situations"],
+    },
+  },
+  statesTitle: "Three possible coherence states",
+  statesNote:
+    "These are conceptual states, not validated psychological classifications.",
+  states: [
+    {
+      title: "Aligned Coherence",
+      text: "Personal inclinations and present experiences are broadly aligned.",
+    },
+    {
+      title: "Conscious Coherence",
+      text: "A person recognises a mismatch and consciously chooses how to respond.",
+    },
+    {
+      title: "Unresolved Incoherence",
+      text: "A persistent conflict remains unresolved.",
+    },
+  ],
+  cta: "See how it applies",
+} as const;
+
+// DRAFT: for founder review
 export const philosophyContent = {
   pageTitle: "The Philosophy of Coherence",
   metaDescription:
