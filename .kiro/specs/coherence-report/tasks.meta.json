@@ -1,0 +1,595 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Create `src/types/report.ts` exporting `ResearchConnection`, `DimensionInsights`, and `CoherenceReportPayload` interfaces exactly as specified in the design Data Models section": [
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797070789856
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797070800836
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797070835503
+      }
+    ],
+    "1.2 Update `.env.example` with `GEMINI_API_KEY=`, `OPENAI_API_KEY=`, and `VITE_REPORT_ENDPOINT=` entries, each with inline comments explaining purpose; note only one LLM key is needed": [
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797070790077
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797070803554
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797070838388
+      }
+    ],
+    "2.1 Create `tsconfig.api.json` at workspace root targeting ES2022, `lib: [\"ES2022\"]` (no DOM), `moduleResolution: \"bundler\"`, `allowImportingTsExtensions: true`, `noEmit: true`, `strict: true`, including only `[\"api\"]`": [
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797070790203
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797070842089
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797070887082
+      }
+    ],
+    "2.2 Add `{ \"path\": \"./tsconfig.api.json\" }` to the `references` array in `tsconfig.json` so `tsc -b` type-checks both `src` and `api`": [
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797070790312
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797070845512
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797070890871
+      }
+    ],
+    "3.1 Scaffold `api/generate-report.ts` with Vercel-compatible handler signature; handle OPTIONS preflight with 204 and set CORS headers (`Access-Control-Allow-Origin: *`, `Access-Control-Allow-Methods: POST, OPTIONS`, `Access-Control-Allow-Headers: Content-Type`) on every response path": [
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797070790423
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797070895031
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797071358133
+      }
+    ],
+    "3.2 Add Zod `requestSchema` validating `submittedAt`, `contact.name`, `contact.email`, `contact.role`, and `responses` array (min 1 item); return HTTP 400 with error details when validation fails": [
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797070790583
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797070898905
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797071361220
+      }
+    ],
+    "3.3 Add Zod `reportPayloadSchema` matching `CoherenceReportPayload`; used in task 3.8 to validate LLM output": [
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797070790707
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797070903031
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797071364098
+      }
+    ],
+    "3.4 Implement `buildSystemPrompt()`: pure function returning the fixed system prompt embedding the full Coherence framework context, voice rules (calm, philosophical, second person, no scores, no diagnostic language, no marketing superlatives, report called \"reflective synthesis\"), research instruction (at least two established concepts, explicit note Coherence is an emerging framework), and JSON-only output instruction": [
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797070790814
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797071370916
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797071473180
+      }
+    ],
+    "3.5 Implement `buildUserPrompt(name, role, responses)`: pure function formatting the personalised user message; prepend organisational lens sentence when `role === \"company\"`; function signature must never accept or use the email value": [
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797070790928
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797071373692
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797071475982
+      }
+    ],
+    "3.6 Implement `callGemini(systemPrompt, userPrompt)`: calls Gemini REST API with `GEMINI_API_KEY`, `gemini-2.0-flash` model, JSON response MIME type; returns raw response text string": [
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797070791045
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797071484806
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797071951130
+      }
+    ],
+    "3.7 Implement `callOpenAI(systemPrompt, userPrompt)`: calls OpenAI Chat Completions API with `OPENAI_API_KEY`, `gpt-4o-mini` model, `response_format: { type: \"json_object\" }`; returns raw response text string": [
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797070791151
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797071487897
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797071954755
+      }
+    ],
+    "3.8 Wire the handler: check `GEMINI_API_KEY` first then `OPENAI_API_KEY`; return HTTP 503 `{ error: \"report_unavailable\", reason: \"not_configured\" }` if neither set; wrap LLM call in try/catch and parse with `reportPayloadSchema.safeParse`; return HTTP 502 `{ error: \"report_unavailable\", reason: \"llm_error\" }` on exception or parse failure; return HTTP 200 with validated payload on success": [
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797070791261
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797071958624
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797072027284
+      }
+    ],
+    "3.9 Code-review verification: confirm `contact.email` is not present in `buildUserPrompt` parameters or in strings passed to `callGemini`/`callOpenAI`; email is received by the handler only for schema validation and is not forwarded": [
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797070791396
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797071962448
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797072030403
+      }
+    ],
+    "4.1 Define and export the `ReportState` discriminated union type (`idle | loading | success | fallback`) in `src/lib/generateReport.ts`; import `CoherenceReportPayload` from `src/types/report.ts`": [
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797070791576
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797070907630
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797071367290
+      }
+    ],
+    "4.2 Implement and export `fetchCoherenceReport(payload: AssessmentSubmissionPayload): Promise<ReportState>`: reads endpoint from `import.meta.env.VITE_REPORT_ENDPOINT` defaulting to `/api/generate-report`; POSTs with `Content-Type: application/json`; returns `{ status: \"success\", data }` on 2xx; returns `{ status: \"fallback\", reason }` on non-2xx (extracting `reason` from response JSON) or on network error": [
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797070791702
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797071376676
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797071481233
+      }
+    ],
+    "5.1 Import `fetchCoherenceReport` and `ReportState`; add `reportState` state variable initialised to `{ status: \"idle\" }`; add `contact` state variable (`AssessmentContact | null`) so it is accessible during the results phase": [
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797070791806
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797072034738
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797072604223
+      }
+    ],
+    "5.2 Replace `handleCaptureSubmit` with the parallel implementation: set `submissionStatus(\"saving\")`, `reportState({ status: \"loading\" })`, `setContact(contact)`, and `setPhase(\"results\")` before the await; then `Promise.all([submitAssessmentToSheets(...), fetchCoherenceReport(payload)])` and update both status variables from results": [
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797070791909
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797072615658
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797072776463
+      }
+    ],
+    "5.3 Reset `reportState` to `{ status: \"idle\" }` and `contact` to `null` inside `handleRestart`": [
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797070792029
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797073107545
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797073526020
+      }
+    ],
+    "5.4 Update the results phase JSX: render `ReportLoadingSkeleton` when loading; render `CoherenceReport` when success; render fallback notice when fallback; always render `ResultsView` below, wrapping it in a `<details>` summary \"Your responses\" only when the report succeeded": [
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797070792133
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797073111011
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797073529938
+      }
+    ],
+    "6.1 Create `ReportLoadingSkeleton`: render three `animate-pulse bg-charcoal/10` rounded rectangles (one at ~h-7 for headline, two at ~h-4 for body rows); use `usePrefersReducedMotion` and suppress the animation class when motion is reduced": [
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797070792244
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797072037485
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797072607901
+      }
+    ],
+    "7.1 Create component with props `{ report: CoherenceReportPayload, contactName: string }`; render badge \"Reflective Synthesis\" (`border-charcoal/20 text-muted`), headline as `<h3>` with `font-heading text-2xl font-semibold text-charcoal`, and disclaimer paragraph with `font-body text-sm text-muted`": [
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797070792367
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797072040579
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797072611721
+      }
+    ],
+    "7.2 Render `report.summary` as `<p>` with `font-body text-base leading-7 text-charcoal` below the headline block": [
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797070792481
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797072620841
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797072782413
+      }
+    ],
+    "7.3 Render three dimension insight blocks in a responsive grid (`grid-cols-1 sm:grid-cols-3`): each block uses `border-l-4` with accent colour (`border-tendency`, `border-situation`, `border-emotion`), coloured label (`text-tendency`, `text-situation`, `text-emotion`) in `font-heading text-sm font-semibold`, and insight text in `font-body text-sm text-charcoal`": [
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797070792606
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797072624184
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797072786735
+      }
+    ],
+    "7.4 Render `report.dimensionInsights.alignment` inside a `rounded-lg border border-charcoal/20 bg-ivory p-4` block labelled \"Alignment\" in `font-heading text-sm font-semibold text-charcoal`": [
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797070792725
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797072628552
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797072791037
+      }
+    ],
+    "7.5 Render `report.reflectionPrompt` with `border-l-4 border-muted pl-4 font-body italic text-base text-charcoal leading-7`; add accessible label \"A question to sit with\" in `font-body text-xs text-muted uppercase tracking-wide` above it": [
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797070792841
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797072631781
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797073097166
+      }
+    ],
+    "7.6 Render `report.researchConnections` as an ordered list below heading \"Related Research & Perspectives\"; each item shows `title` in `font-heading text-sm font-semibold`, `authorOrConcept` in `font-body text-xs text-muted`, `relevance` in `font-body text-sm text-charcoal`; separate from reflective content with `border-t border-charcoal/10 mt-6 pt-5`": [
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797070792961
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797072635730
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797073101163
+      }
+    ],
+    "8.1 Write property test for the CORS and Content-Type header invariant (Property 1): for any arbitrary request body the handler always responds with `Content-Type: application/json` and `Access-Control-Allow-Origin: *`; use `fc.anything()` for the body; minimum 100 runs": [
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797070793080
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797073551367
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797076168012
+      }
+    ],
+    "8.2 Write property test for the PII exclusion invariant (Property 2): for any arbitrary email string the string from `buildUserPrompt` never contains that email; use `fc.emailAddress()` for the email; minimum 100 runs": [
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797070793190
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797073555223
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797076171549
+      }
+    ],
+    "8.3 Write property test for the render safety invariant (Property 3): for any `ReportState` value (all union members, with arbitrary `CoherenceReportPayload` for success) rendering the results area always mounts `ResultsView` and never throws; use `fc.oneof` over all union members; minimum 100 runs": [
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797070793296
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797073558852
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797076175243
+      }
+    ],
+    "9.1 Run `npx tsc -b` and confirm zero TypeScript errors across both `tsconfig.app.json` and `tsconfig.api.json`; fix any type errors found": [
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797070793430
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797076182888
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797076268200
+      }
+    ],
+    "9.2 Run `npm run build` (`tsc -b && vite build`) and confirm zero build errors; verify `api/` does not appear in Vite bundle output": [
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797070793588
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797076185826
+      },
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797076273545
+      }
+    ],
+    "1. Shared type definitions and environment configuration": [
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797070838622
+      }
+    ],
+    "2. TypeScript build configuration for `api/`": [
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797070891020
+      }
+    ],
+    "4. Browser-side fetch utility — `src/lib/generateReport.ts`": [
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797071481382
+      }
+    ],
+    "3. Serverless function — `api/generate-report.ts`": [
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797072030565
+      }
+    ],
+    "6. `ReportLoadingSkeleton` component — `src/components/assessment/ReportLoadingSkeleton.tsx`": [
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797072608071
+      }
+    ],
+    "7. `CoherenceReport` component — `src/components/assessment/CoherenceReport.tsx`": [
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797073101310
+      }
+    ],
+    "5. `Assessment.tsx` — state changes and parallel dispatch": [
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797073530077
+      }
+    ],
+    "8. Property-based tests": [
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797076175529
+      }
+    ],
+    "9. Build verification": [
+      {
+        "executionId": "04fccc88-c52e-4c0b-9418-60d64b28c571",
+        "chatSessionId": "sess_784633fc-9669-4528-b0fd-efa41fccdf17",
+        "timestamp": 1797076273804
+      }
+    ]
+  }
+}
