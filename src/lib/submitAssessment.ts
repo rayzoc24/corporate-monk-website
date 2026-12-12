@@ -10,8 +10,17 @@ export interface FormattedResponseItem {
   answer: string;
 }
 
+export type AudienceRole = "individual" | "company";
+
+export interface AssessmentContact {
+  name: string;
+  email: string;
+  role: AudienceRole;
+}
+
 export interface AssessmentSubmissionPayload {
   submittedAt: string;
+  contact: AssessmentContact;
   responses: FormattedResponseItem[];
 }
 
@@ -42,9 +51,11 @@ export function buildAssessmentPayload(
   questions: Question[],
   answers: Record<string, string | number>,
   imageResults: Record<string, ImageRoundResult>,
+  contact: AssessmentContact,
 ): AssessmentSubmissionPayload {
   return {
     submittedAt: new Date().toISOString(),
+    contact,
     responses: questions.map((question) => ({
       id: question.id,
       section: question.section,
@@ -55,20 +66,21 @@ export function buildAssessmentPayload(
 }
 
 /**
- * Posts assessment responses to a Google Apps Script Web App URL configured
- * via VITE_SHEETS_WEBHOOK_URL. Uses text/plain to avoid CORS preflight.
+ * Posts assessment responses and contact details to a Google Apps Script Web App
+ * URL configured via VITE_SHEETS_WEBHOOK_URL. Uses text/plain to avoid CORS preflight.
  */
 export async function submitAssessmentToSheets(
   questions: Question[],
   answers: Record<string, string | number>,
   imageResults: Record<string, ImageRoundResult>,
+  contact: AssessmentContact,
 ): Promise<SubmissionStatus> {
   const webhookUrl = import.meta.env.VITE_SHEETS_WEBHOOK_URL?.trim();
   if (!webhookUrl) {
     return "unconfigured";
   }
 
-  const payload = buildAssessmentPayload(questions, answers, imageResults);
+  const payload = buildAssessmentPayload(questions, answers, imageResults, contact);
 
   try {
     const response = await fetch(webhookUrl, {

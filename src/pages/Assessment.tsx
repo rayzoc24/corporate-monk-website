@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ImageRound, type ImageRoundResult } from "../components/assessment/ImageRound";
+import { LeadCaptureForm } from "../components/assessment/LeadCaptureForm";
 import { ProgressBar } from "../components/assessment/ProgressBar";
 import { QuestionCard } from "../components/assessment/QuestionCard";
 import { ResultsView } from "../components/assessment/ResultsView";
@@ -14,11 +15,12 @@ import { usePageMetadata } from "../hooks/usePageMetadata";
 import { loadQuestions } from "../lib/loadQuestions";
 import {
   submitAssessmentToSheets,
+  type AssessmentContact,
   type SubmissionStatus,
 } from "../lib/submitAssessment";
 import type { Question } from "../types/question";
 
-type DemoPhase = "intro" | "loading" | "error" | "questions" | "results";
+type DemoPhase = "intro" | "loading" | "error" | "questions" | "capture" | "results";
 
 function findPreviousNonImageIndex(questions: Question[], fromIndex: number): number | null {
   for (let i = fromIndex - 1; i >= 0; i -= 1) {
@@ -68,23 +70,16 @@ export function Assessment() {
     setAnswers((prev) => ({ ...prev, [activeQuestion.id]: value }));
   }
 
-  function finishAssessment(
-    finalAnswers: Record<string, string | number>,
-    finalImageResults: Record<string, ImageRoundResult>,
-  ) {
-    setPhase("results");
+  async function handleCaptureSubmit(contact: AssessmentContact) {
     setSubmissionStatus("saving");
-    void submitAssessmentToSheets(questions, finalAnswers, finalImageResults).then(
-      setSubmissionStatus,
-    );
+    const status = await submitAssessmentToSheets(questions, answers, imageResults, contact);
+    setSubmissionStatus(status);
+    setPhase("results");
   }
 
-  function handleAdvance(
-    overrideAnswers?: Record<string, string | number>,
-    overrideImageResults?: Record<string, ImageRoundResult>,
-  ) {
+  function handleAdvance() {
     if (currentIndex + 1 >= questions.length) {
-      finishAssessment(overrideAnswers ?? answers, overrideImageResults ?? imageResults);
+      setPhase("capture");
       return;
     }
     setCurrentIndex((prev) => prev + 1);
@@ -92,9 +87,8 @@ export function Assessment() {
 
   function handleImageComplete(result: ImageRoundResult) {
     if (!activeQuestion) return;
-    const nextImageResults = { ...imageResults, [activeQuestion.id]: result };
-    setImageResults(nextImageResults);
-    handleAdvance(answers, nextImageResults);
+    setImageResults((prev) => ({ ...prev, [activeQuestion.id]: result }));
+    handleAdvance();
   }
 
   function handleBack() {
@@ -104,10 +98,12 @@ export function Assessment() {
 
   function handleSkip() {
     if (!activeQuestion) return;
-    const nextAnswers = { ...answers };
-    delete nextAnswers[activeQuestion.id];
-    setAnswers(nextAnswers);
-    handleAdvance(nextAnswers, imageResults);
+    setAnswers((prev) => {
+      const next = { ...prev };
+      delete next[activeQuestion.id];
+      return next;
+    });
+    handleAdvance();
   }
 
   function handleRestart() {
@@ -256,6 +252,13 @@ export function Assessment() {
                     />
                   )}
                 </div>
+              )}
+
+              {phase === "capture" && (
+                <LeadCaptureForm
+                  isSubmitting={submissionStatus === "saving"}
+                  onSubmit={handleCaptureSubmit}
+                />
               )}
 
               {phase === "results" && (
