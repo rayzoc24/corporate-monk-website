@@ -12,6 +12,13 @@ interface RelationshipCaptionProps {
   reducedMotion: boolean;
 }
 
+const captionBorderAccents: Record<DiagramSelection, string> = {
+  tendencies: "border-l-tendency",
+  situations: "border-l-situation",
+  emotions: "border-l-emotion",
+  coherence: "border-l-charcoal",
+};
+
 export function RelationshipCaption({
   selected,
   caption,
@@ -21,7 +28,7 @@ export function RelationshipCaption({
     <div
       aria-atomic="true"
       aria-live="polite"
-      className="relative min-h-64 rounded-xl border border-charcoal/15 bg-ivory p-5 sm:min-h-32 sm:p-6"
+      className={`relative min-h-40 rounded-xl border border-l-4 border-charcoal/15 bg-ivory p-5 transition-colors sm:min-h-32 sm:p-6 ${captionBorderAccents[selected]}`}
       role="status"
     >
       <motion.div

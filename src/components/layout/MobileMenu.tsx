@@ -61,7 +61,7 @@ export function MobileMenu({ isOpen, onClose, triggerRef }: MobileMenuProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-charcoal/40 lg:hidden"
+      className="fixed inset-0 z-50 bg-charcoal/40 backdrop-blur-[1px] xl:hidden"
       onClick={onClose}
     >
       <section
@@ -74,10 +74,10 @@ export function MobileMenu({ isOpen, onClose, triggerRef }: MobileMenuProps) {
         role="dialog"
       >
         <div className="mb-8 flex items-center justify-between">
-          <span className="font-heading text-lg font-semibold">Menu</span>
+          <span className="font-heading text-lg font-semibold text-charcoal">Menu</span>
           <button
             aria-label="Close navigation menu"
-            className="flex min-h-11 min-w-11 items-center justify-center rounded-md text-charcoal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal"
+            className="flex min-h-11 min-w-11 items-center justify-center rounded-md text-charcoal transition-colors hover:bg-charcoal/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal"
             onClick={onClose}
             type="button"
           >
@@ -86,17 +86,23 @@ export function MobileMenu({ isOpen, onClose, triggerRef }: MobileMenuProps) {
         </div>
         <nav aria-label="Mobile">
           <ul className="flex flex-col gap-1">
-            {navItems.map((item) => (
-              <li key={item.href}>
-                <Link
-                  className="flex min-h-12 items-center rounded-md px-3 font-body text-base text-charcoal hover:bg-charcoal/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal"
-                  onClick={onClose}
-                  to={item.href}
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
+            {navItems.map((item) => {
+              const active = location.pathname === item.href;
+              return (
+                <li key={item.href}>
+                  <Link
+                    aria-current={active ? "page" : undefined}
+                    className={`flex min-h-12 items-center rounded-md px-3 font-body text-base transition-colors hover:bg-charcoal/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal ${
+                      active ? "bg-charcoal/5 font-medium text-charcoal" : "text-charcoal"
+                    }`}
+                    onClick={onClose}
+                    to={item.href}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </nav>
         <Link

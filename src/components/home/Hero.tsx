@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Container } from "../layout/Container";
 import { Section } from "../layout/Section";
@@ -23,7 +24,7 @@ export function Hero() {
           initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
           transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.65, ease: "easeOut" }}
         >
-          <div className="max-w-xl">
+          <div className="min-w-0 max-w-xl">
             <h1 className="font-heading text-4xl font-semibold leading-tight tracking-tight text-charcoal sm:text-5xl lg:text-6xl">
               {hero.title}
             </h1>
@@ -32,13 +33,18 @@ export function Hero() {
             </p>
             <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-5">
               <Link
-                className="inline-flex min-h-12 items-center justify-center rounded-md bg-charcoal px-5 font-body text-sm font-medium text-ivory transition-colors hover:bg-charcoal/90 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-charcoal motion-reduce:transition-none"
+                className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-charcoal px-5 font-body text-sm font-medium text-ivory transition-all hover:bg-charcoal/90 active:scale-[0.99] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-charcoal motion-reduce:transition-none"
                 to="/framework"
               >
-                {hero.primaryCta}
+                <span>{hero.primaryCta}</span>
+                <ArrowRight
+                  aria-hidden="true"
+                  className="transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none"
+                  size={16}
+                />
               </Link>
               <a
-                className="inline-flex min-h-12 items-center font-body text-sm font-medium text-charcoal underline decoration-charcoal/30 underline-offset-4 hover:decoration-charcoal focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-charcoal"
+                className="inline-flex min-h-12 items-center font-body text-sm font-medium text-charcoal underline decoration-charcoal/30 underline-offset-4 transition-colors hover:decoration-charcoal focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-charcoal"
                 href="#what-is-coherence"
               >
                 {hero.secondaryCta}

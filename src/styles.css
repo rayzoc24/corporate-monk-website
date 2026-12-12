@@ -37,13 +37,14 @@
 
 @layer components {
   .dimension-card {
-    transition: border-color 180ms ease, transform 180ms ease;
+    transition: border-color 180ms ease, box-shadow 220ms ease, transform 180ms ease;
   }
 }
 
 @media (hover: hover) {
   .dimension-card:hover {
     border-color: var(--dimension-accent);
+    box-shadow: 0 10px 28px -14px rgba(36, 36, 36, 0.16);
   }
 }
 

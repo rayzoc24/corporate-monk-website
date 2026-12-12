@@ -1,5 +1,6 @@
 export const siteName = "Corporate Monk";
 export const frameworkName = "Coherence";
+export const productName = "TSE: The Karma Explorer";
 export const tagline =
   "Understand yourself. Understand your environment. Discover your coherence.";
 
