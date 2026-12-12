@@ -23,6 +23,13 @@ const nodeLabels = {
   coherence: "Coherence",
 } as const;
 
+const nodeAccentDots: Record<DiagramSelection, string> = {
+  tendencies: "bg-tendency",
+  situations: "bg-situation",
+  emotions: "bg-emotion",
+  coherence: "bg-charcoal",
+};
+
 const nodes: { id: DiagramSelection; position: Point }[] = [
   { id: "tendencies", position: nodePositions.tendencies },
   { id: "situations", position: nodePositions.situations },
@@ -135,7 +142,35 @@ export function RelationshipDiagram() {
           <div className="sr-only" id="relationship-description">
             {homeContent.relationshipDiagram.relationships.join(" ")}
           </div>
-          <div className="mt-2">
+          <div
+            aria-label="Select a dimension to inspect"
+            className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4"
+            role="group"
+          >
+            {(["coherence", "tendencies", "situations", "emotions"] as const).map((id) => {
+              const active = selected === id;
+              return (
+                <button
+                  aria-pressed={active}
+                  className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-md border px-3 py-2 font-body text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal ${
+                    active
+                      ? "border-charcoal bg-charcoal/8 text-charcoal"
+                      : "border-charcoal/20 bg-ivory text-muted hover:border-charcoal/45 hover:text-charcoal"
+                  }`}
+                  key={id}
+                  onClick={() => setSelected(id)}
+                  type="button"
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`h-2 w-2 shrink-0 rounded-full ${nodeAccentDots[id]}`}
+                  />
+                  <span>{nodeLabels[id]}</span>
+                </button>
+              );
+            })}
+          </div>
+          <div className="mt-3">
             <RelationshipCaption
               caption={caption}
               reducedMotion={prefersReducedMotion}

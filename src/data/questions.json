@@ -1,0 +1,187 @@
+[
+  {
+    "id": "q00",
+    "section": "tendencies",
+    "type": "image",
+    "text": "Tap the image you are most drawn to.",
+    "timeLimitSeconds": 8,
+    "images": [
+      {
+        "id": "forest-path",
+        "src": "/stimuli/forest-path.webp",
+        "caption": "A quiet forest path"
+      },
+      {
+        "id": "lighthouse",
+        "src": "/stimuli/lighthouse.webp",
+        "caption": "A lighthouse on rocks"
+      },
+      {
+        "id": "open-door",
+        "src": "/stimuli/open-door.webp",
+        "caption": "An open doorway with light"
+      },
+      {
+        "id": "river",
+        "src": "/stimuli/river.webp",
+        "caption": "A winding river through hills"
+      },
+      {
+        "id": "crowd",
+        "src": "/stimuli/crowd.webp",
+        "caption": "A crowd seen from far away"
+      },
+      {
+        "id": "hilltop-tree",
+        "src": "/stimuli/hilltop-tree.webp",
+        "caption": "A single tree on a hilltop"
+      }
+    ]
+  },
+  {
+    "id": "q01",
+    "section": "tendencies",
+    "type": "single",
+    "text": "When given complete freedom to choose a project, what attracts you most?",
+    "options": [
+      "Creating something new",
+      "Solving a difficult problem",
+      "Working with people",
+      "Building something stable and reliable"
+    ],
+    "track": "all"
+  },
+  {
+    "id": "q02",
+    "section": "tendencies",
+    "type": "single",
+    "text": "What motivates you most?",
+    "options": [
+      "Purpose and contribution",
+      "Recognition and achievement",
+      "Independence and freedom",
+      "Security and stability"
+    ],
+    "track": "all"
+  },
+  {
+    "id": "q03",
+    "section": "tendencies",
+    "type": "single",
+    "text": "Which principle would be hardest for you to compromise?",
+    "options": [
+      "Fairness",
+      "Honesty",
+      "Personal independence",
+      "Commitment to others"
+    ],
+    "track": "all"
+  },
+  {
+    "id": "q04",
+    "section": "situations",
+    "type": "single",
+    "text": "Your manager publicly criticises your work. What are you most likely to do?",
+    "options": [
+      "Examine the criticism and its merit",
+      "Defend my position immediately",
+      "Feel hurt but remain silent",
+      "Seek a private conversation later"
+    ],
+    "track": "all"
+  },
+  {
+    "id": "q05",
+    "section": "situations",
+    "type": "single",
+    "text": "Your contribution goes unnoticed despite considerable effort.",
+    "options": [
+      "Continue because the work matters",
+      "Seek recognition and feedback",
+      "Feel disappointed and reduce my effort",
+      "Discuss it with my manager"
+    ],
+    "track": "all"
+  },
+  {
+    "id": "q06",
+    "section": "situations",
+    "type": "single",
+    "text": "An organisation introduces a change that conflicts with your preferred way of working.",
+    "options": [
+      "Adapt and explore its benefits",
+      "Question the reasoning",
+      "Continue working my way",
+      "Discuss the impact with decision-makers"
+    ],
+    "track": "all"
+  },
+  {
+    "id": "q07",
+    "section": "emotions",
+    "type": "single",
+    "text": "When your ideas are repeatedly ignored, what do you feel most?",
+    "options": [
+      "Frustration",
+      "Insecurity",
+      "Disengagement",
+      "Determination"
+    ],
+    "track": "all"
+  },
+  {
+    "id": "q08",
+    "section": "emotions",
+    "type": "single",
+    "text": "When you are part of a supportive team, what do you feel most?",
+    "options": [
+      "Belonging",
+      "Trust",
+      "Comfort",
+      "Motivation"
+    ],
+    "track": "all"
+  },
+  {
+    "id": "q09",
+    "section": "organisation",
+    "type": "single",
+    "text": "What primarily attracted you to your current organisation or course?",
+    "options": [
+      "Purpose and values",
+      "Career growth",
+      "Compensation",
+      "Work environment",
+      "Security",
+      "Learning opportunities"
+    ],
+    "track": "all"
+  },
+  {
+    "id": "q10",
+    "section": "organisation",
+    "type": "scale",
+    "text": "How well does your present experience match that initial attraction?",
+    "scaleLabels": [
+      "Not at all",
+      "Completely"
+    ],
+    "track": "all"
+  },
+  {
+    "id": "q11",
+    "section": "reflection",
+    "type": "text",
+    "text": "Can you recall a time your personal values conflicted with expectations around you?",
+    "optional": true,
+    "track": "all"
+  },
+  {
+    "id": "q12",
+    "section": "reflection",
+    "type": "text",
+    "text": "I believe I am where I am today because...",
+    "optional": true,
+    "track": "all"
+  }
+]

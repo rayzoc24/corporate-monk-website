@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { FrameworkDiagram } from "../components/diagrams/FrameworkDiagram";
 import { Container } from "../components/layout/Container";
@@ -37,10 +38,13 @@ export function Framework() {
             </p>
           </Reveal>
           <div className="mt-6 grid gap-4 md:grid-cols-3">
-            {frameworkContent.states.map((state) => (
+            {frameworkContent.states.map((state, index) => (
               <Reveal key={state.title}>
-                <article className="h-full rounded-lg border border-charcoal/25 p-5 transition-colors hover:border-charcoal/55 sm:p-6">
-                  <h3 className="font-heading text-xl font-semibold text-charcoal">
+                <article className="flex h-full flex-col rounded-lg border border-charcoal/20 bg-ivory p-5 transition-colors hover:border-charcoal/50 sm:p-6">
+                  <p className="font-body text-xs font-medium tracking-wider text-muted">
+                    0{index + 1}
+                  </p>
+                  <h3 className="mt-2 font-heading text-xl font-semibold text-charcoal">
                     {state.title}
                   </h3>
                   <p className="mt-3 font-body leading-7 text-charcoal">{state.text}</p>
@@ -54,10 +58,15 @@ export function Framework() {
       <Section className="!pt-4 sm:!pt-8">
         <Container>
           <Link
-            className="inline-flex min-h-12 items-center justify-center rounded-md bg-charcoal px-5 font-body text-sm font-medium text-ivory transition-colors hover:bg-charcoal/90 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-charcoal motion-reduce:transition-none"
+            className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-charcoal px-5 font-body text-sm font-medium text-ivory transition-all hover:bg-charcoal/90 active:scale-[0.99] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-charcoal motion-reduce:transition-none"
             to="/applications"
           >
-            {frameworkContent.cta}
+            <span>{frameworkContent.cta}</span>
+            <ArrowRight
+              aria-hidden="true"
+              className="transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none"
+              size={16}
+            />
           </Link>
         </Container>
       </Section>

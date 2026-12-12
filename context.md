@@ -334,3 +334,44 @@ Work **one component or page at a time**. After each step, run the app and check
 - Whether the 8 pages can be merged into fewer.
 - Any existing research or references the site should cite.
 - A check that the name "Coherence" is not already in heavy use by another product.
+
+---
+
+## 16. TSE: The Karma Explorer (concept, not built)
+
+> **Status:** Concept stage. Not yet built. It is a concept specification, not a working product, and has not been tested for reliability or validity.
+
+**What it is:** A proposed reflective assessment agent that helps an individual explore their tendencies (T), situations (S), emotions (E), and the actions (Karma) that follow. It is a reflective tool — not a clinical diagnosis, a personality label, or an employee-performance rating.
+
+### Intersection terminology (Framework working labels)
+- **Swabhava** (Tendencies + Emotions): our own nature — where what we are inclined towards meets what we feel.
+- **Prarabdha** (Tendencies + Situations): where our tendencies meet the circumstances we find ourselves in.
+- **Bhoga** (Situations + Emotions): what we go through and feel as situations unfold.
+- **Karma** (all three together): how the interaction shows up in our actual decisions and actions.
+
+*Note: These terms are working labels within the framework; they do not suggest that situations are predetermined or carry a hidden purpose.*
+
+### How it is planned to work
+- **Structured questions:** standardised questions answered on consistent scales.
+- **Adaptive conversation:** follow-up questions that explore interesting, unclear, or contradictory answers, one at a time.
+
+### Six planned modules
+1. **Tendencies:** motivations, inclinations, and recurring preferences.
+2. **Situations:** environment, career experiences, opportunities, and constraints.
+3. **Emotions:** satisfaction, frustration, trust, confidence, and belonging.
+4. **Intersections:** how the three overlap (Swabhava, Prarabdha, Bhoga).
+5. **Karma:** actual decisions, responses, and actions.
+6. **Awareness:** recurring patterns and conscious change.
+
+### Planned principles
+- Keeps the user's own words separate from any AI interpretation.
+- Keeps contradictory answers instead of discarding them.
+- Never reduces the profile to a single Karma score; each dimension is reported separately.
+- Asks one question at a time, avoids leading questions, and allows uncertainty and disagreement.
+- Does not infer clinical conditions or support employment decisions.
+- Lets the user review, correct, and delete their records.
+- Any stored history or research use would require explicit consent and privacy controls.
+
+### Honest status
+- The first pilot is exploratory. Reliability and validity have not been tested, and the tool should not be treated as a validated professional instrument until they have.
+- On the website (`Assessment.tsx`, when built), present this as a concept specification with a CTA to join the early-access community — no fake chat UI, no "Start" button, and no scores, bars, or progress visuals.

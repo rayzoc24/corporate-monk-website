@@ -199,18 +199,52 @@ export const frameworkContent = {
     },
     karma: {
       title: "Karma: The Expression",
+      // DRAFT: for founder review
       explanation:
-        "The action through which the interaction of the other four is expressed: what we do, and how we do it.",
+        "The core where Tendencies, Situations and Emotions meet, expressed through action: what we do, and how we do it.",
       examples: [
         "a decision",
         "a conversation",
         "a boundary",
         "a change of course",
       ],
+      // DRAFT: for founder review
       relates:
-        "Expresses the interaction of all four. Changes the situations we meet next.",
+        "Expresses the meeting of all three dimensions, shaped by consciousness. Changes the situations we meet next.",
       related: ["consciousness", "situations"],
     },
+  },
+  // DRAFT: for founder review
+  intersections: {
+    title: "Intersections",
+    overlapLabels: {
+      prarabdha: "Prarabdha",
+      bhoga: "Bhoga",
+      swabhava: "Swabhava",
+    },
+    items: [
+      {
+        term: "Swabhava",
+        pair: "Tendencies + Emotions",
+        text: "Our own nature: where what we are inclined towards meets what we feel.",
+      },
+      {
+        term: "Prarabdha",
+        pair: "Tendencies + Situations",
+        text: "Where our tendencies meet the circumstances we find ourselves in.",
+      },
+      {
+        term: "Bhoga",
+        pair: "Situations + Emotions",
+        text: "What we go through and feel as situations unfold.",
+      },
+    ],
+    core: {
+      term: "Karma",
+      pair: "all three together",
+      text: "how the interaction shows up in our actual decisions and actions.",
+    },
+    note: "These terms are working labels within this framework. They do not suggest that situations are predetermined or carry a hidden purpose.",
   },
   statesTitle: "Three possible coherence states",
   statesNote:
@@ -297,4 +331,161 @@ export const philosophyContent = {
     imageAlt: "A flower with three petals in blue, ochre and rose joined at a central point",
   },
   cta: "Continue to the Framework",
+} as const;
+
+// DRAFT: for founder review
+export const assessmentContent = {
+  pageTitle: "Assessment",
+  metaDescription:
+    "Explore how Coherence is designing a reflective assessment and try the placeholder demo questionnaire.",
+  header: {
+    badge: "Under Development",
+    heading: "Discover the patterns behind your responses.",
+    intro:
+      "Coherence is developing an assessment to explore how tendencies, situations and emotions interact for an individual. What you can try below is a demonstration with placeholder questions.",
+    plannedApproachTitle: "Planned approach",
+    plannedApproach: [
+      {
+        title: "Preferred attention (planned)",
+        text: "how people respond to words, concepts and visual choices.",
+      },
+      {
+        title: "Situational responses",
+        text: "hypothetical situations such as recognition and criticism, responsibility, conflict, cooperation and uncertainty.",
+      },
+      {
+        title: "Emotional responses",
+        text: "the emotions linked to those situations.",
+      },
+      {
+        title: "Reflection",
+        text: "why we respond the way we do.",
+      },
+    ],
+  },
+  demo: {
+    banner: "Demo questions. Assessment under development.",
+    introCard: {
+      title: "Demo questionnaire",
+      description:
+        "Try a short set of placeholder questions across tendencies, situations, emotions, organisation and reflection.",
+      facts: ["About 3 minutes", "No score or personality label is produced"],
+      privacyNote:
+        "Your responses may be recorded anonymously to help develop the Coherence assessment.",
+      startCta: "Start the demo",
+    },
+    loadingText: "Loading demo questions...",
+    errorFallback: "Unable to load demo questions right now.",
+    retryCta: "Try again",
+    backCta: "Back",
+    skipCta: "Skip",
+    nextCta: "Next",
+    finishCta: "View responses",
+    requiredHint: "Please choose an answer to continue.",
+    textPlaceholder: "Write your reflection here (optional)...",
+    maxTextLength: 500,
+    sectionLabels: {
+      tendencies: "Tendencies",
+      situations: "Situations",
+      emotions: "Emotions",
+      organisation: "Organisation",
+      reflection: "Reflection",
+    },
+    results: {
+      heading: "Your responses",
+      note: "These are your own answers, shown back to you. They are not an interpretation or a measurement.",
+      whyICameLabel: "Why I came",
+      howMatchesNowLabel: "How well it matches now",
+      skippedLabel: "Skipped",
+      // DRAFT: for founder review
+      timedChoiceLabel: "Timed choice",
+      // DRAFT: for founder review
+      youChosePrefix: "You chose:",
+      // DRAFT: for founder review
+      noChoiceInTime: "No choice made in time",
+      // DRAFT: for founder review
+      choseWithoutTimer: "Chose without a timer",
+      // DRAFT: for founder review
+      timedChoiceNote:
+        "This is your own first choice, shown back to you. It is not an interpretation or a measurement.",
+      copyCta: "Copy my answers",
+      copiedCta: "Copied to clipboard",
+      copyFailedNote:
+        "Could not copy automatically. You can select and copy your responses from this page.",
+      restartCta: "Start again",
+    },
+    // DRAFT: for founder review
+    imageRound: {
+      preScreenText:
+        "A quick first-instinct round. Six images will appear. Tap the one you are most drawn to.",
+      startCta: "Start",
+      noTimerLabel: "Take my time (no timer)",
+      startedAnnouncement: "Round started",
+      timeoutAnnouncement: "Time is up.",
+    },
+  },
+  tseConcept: {
+    badge: "Concept stage. Not yet built.",
+    intro:
+      "A proposed reflective assessment agent that helps an individual explore their tendencies (T), situations (S), emotions (E) and the actions that follow. It is a concept specification, not a working product.",
+    clarifier:
+      "It is a reflective tool, not a clinical diagnosis, a personality label or an employee-performance rating.",
+    howItWorksTitle: "How it is planned to work",
+    howItWorks: [
+      {
+        title: "Structured questions",
+        text: "standardised questions answered on consistent scales.",
+      },
+      {
+        title: "Adaptive conversation",
+        text: "follow-up questions that explore interesting, unclear or contradictory answers, one at a time.",
+      },
+    ],
+    modulesTitle: "Six planned modules",
+    modules: [
+      {
+        number: "1",
+        title: "Tendencies",
+        text: "motivations, inclinations and recurring preferences.",
+      },
+      {
+        number: "2",
+        title: "Situations",
+        text: "environment, career experiences, opportunities and constraints.",
+      },
+      {
+        number: "3",
+        title: "Emotions",
+        text: "satisfaction, frustration, trust, confidence and belonging.",
+      },
+      {
+        number: "4",
+        title: "Intersections",
+        text: "how the three overlap (Swabhava, Prarabdha, Bhoga).",
+      },
+      {
+        number: "5",
+        title: "Karma",
+        text: "actual decisions, responses and actions.",
+      },
+      {
+        number: "6",
+        title: "Awareness",
+        text: "recurring patterns and conscious change.",
+      },
+    ],
+    principlesTitle: "Planned principles",
+    principles: [
+      "Keeps the user's own words separate from any AI interpretation.",
+      "Keeps contradictory answers instead of discarding them.",
+      "Never reduces the profile to a single Karma score; each dimension is reported separately.",
+      "Asks one question at a time, avoids leading questions and allows uncertainty and disagreement.",
+      "Does not infer clinical conditions or support employment decisions.",
+      "Lets the user review, correct and delete their records.",
+      "Any stored history or research use would require explicit consent and privacy controls.",
+    ],
+    statusParagraph:
+      "The first pilot is exploratory. Reliability and validity have not been tested, and the tool should not be treated as a validated professional instrument until they have.",
+    cta: "Join the Early Access Community",
+  },
 } as const;

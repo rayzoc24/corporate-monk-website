@@ -8,6 +8,28 @@ import { Section } from "../layout/Section";
 
 type FrameworkPartId = keyof typeof frameworkContent.components;
 
+const componentDotClasses: Record<FrameworkPartId, string> = {
+  tendencies: "bg-tendency",
+  situations: "bg-situation",
+  emotions: "bg-emotion",
+  consciousness: "bg-charcoal",
+  karma: "bg-charcoal",
+};
+
+const componentBorderClasses: Record<FrameworkPartId, string> = {
+  tendencies: "border-l-tendency",
+  situations: "border-l-situation",
+  emotions: "border-l-emotion",
+  consciousness: "border-l-charcoal",
+  karma: "border-l-charcoal",
+};
+
+const intersectionDots: Record<string, readonly [string, string]> = {
+  Swabhava: ["bg-tendency", "bg-emotion"],
+  Prarabdha: ["bg-tendency", "bg-situation"],
+  Bhoga: ["bg-situation", "bg-emotion"],
+};
+
 const dimensionParts = [
   {
     id: "tendencies",
@@ -259,19 +281,19 @@ export function FrameworkDiagram() {
               className="hidden min-[640px]:block"
               fill="var(--color-charcoal)"
               fontFamily="var(--font-body)"
-              fontSize="15"
+              fontSize="14"
               fontWeight="500"
               pointerEvents="none"
               textAnchor="middle"
             >
               <text dominantBaseline="middle" x="300" y="208">
-                Challenge
+                {frameworkContent.intersections.overlapLabels.prarabdha}
               </text>
               <text dominantBaseline="middle" x="370" y="350">
-                Experience
+                {frameworkContent.intersections.overlapLabels.bhoga}
               </text>
               <text dominantBaseline="middle" x="230" y="350">
-                Meaning
+                {frameworkContent.intersections.overlapLabels.swabhava}
               </text>
             </g>
           </svg>
@@ -280,9 +302,56 @@ export function FrameworkDiagram() {
           </p>
         </div>
 
+        <section
+          aria-labelledby="framework-intersections-heading"
+          className="mx-auto mt-6 max-w-4xl border-t border-charcoal/10 pt-6"
+        >
+          <h2
+            className="font-heading text-lg font-semibold tracking-tight text-charcoal sm:text-xl"
+            id="framework-intersections-heading"
+          >
+            {frameworkContent.intersections.title}
+          </h2>
+          <div className="mt-3 grid gap-3 md:grid-cols-3">
+            {frameworkContent.intersections.items.map((item) => {
+              const dots = intersectionDots[item.term];
+              return (
+                <div
+                  className="rounded-lg border border-charcoal/15 bg-ivory p-4 transition-colors hover:border-charcoal/35"
+                  key={item.term}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="font-quote text-lg font-medium text-charcoal">{item.term}</p>
+                    {dots && (
+                      <span aria-hidden="true" className="flex items-center gap-1">
+                        <span className={`h-2 w-2 rounded-full ${dots[0]}`} />
+                        <span className={`h-2 w-2 rounded-full ${dots[1]}`} />
+                      </span>
+                    )}
+                  </div>
+                  <p className="mt-0.5 font-body text-xs text-muted">{item.pair}</p>
+                  <p className="mt-2 font-body text-sm leading-6 text-charcoal">{item.text}</p>
+                </div>
+              );
+            })}
+          </div>
+          <p className="mt-4 font-body text-base leading-7 text-charcoal">
+            <span className="font-quote font-medium text-charcoal">
+              {frameworkContent.intersections.core.term}
+            </span>{" "}
+            <span className="text-sm text-muted">
+              ({frameworkContent.intersections.core.pair})
+            </span>
+            : {frameworkContent.intersections.core.text}
+          </p>
+          <p className="mt-3 border-l-2 border-charcoal/30 pl-4 font-body text-base leading-7 text-charcoal">
+            {frameworkContent.intersections.note}
+          </p>
+        </section>
+
         <div
           aria-label="Select a framework component"
-          className="mx-auto mt-5 grid w-full max-w-[640px] grid-cols-2 gap-2 sm:grid-cols-5"
+          className="mx-auto mt-7 grid w-full max-w-[640px] grid-cols-2 gap-2 sm:grid-cols-5"
           role="group"
         >
           {(Object.keys(frameworkContent.componentNames) as FrameworkPartId[]).map((id) => {
@@ -290,14 +359,20 @@ export function FrameworkDiagram() {
             return (
               <button
                 aria-pressed={active}
-                className={`inline-flex min-h-11 items-center justify-center rounded-md border px-3 py-2 text-sm font-medium text-charcoal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal ${
-                  active ? "border-charcoal bg-charcoal/10" : "border-charcoal/30 bg-ivory"
+                className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-md border px-3 py-2 text-sm font-medium transition-colors last:col-span-2 sm:last:col-span-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal ${
+                  active
+                    ? "border-charcoal bg-charcoal/10 text-charcoal"
+                    : "border-charcoal/25 bg-ivory text-muted hover:border-charcoal/55 hover:text-charcoal"
                 }`}
                 key={id}
                 onClick={() => setSelected(id)}
                 type="button"
               >
-                {frameworkContent.componentNames[id]}
+                <span
+                  aria-hidden="true"
+                  className={`h-2 w-2 shrink-0 rounded-full ${componentDotClasses[id]}`}
+                />
+                <span>{frameworkContent.componentNames[id]}</span>
               </button>
             );
           })}
@@ -306,7 +381,7 @@ export function FrameworkDiagram() {
         <div
           aria-atomic="true"
           aria-live="polite"
-          className="mt-8 min-h-[700px] rounded-xl border border-charcoal/20 bg-ivory p-5 md:min-h-[410px] md:p-7 lg:min-h-[360px]"
+          className={`mt-6 min-h-[340px] rounded-xl border border-l-4 border-charcoal/20 bg-ivory p-5 transition-colors md:min-h-[350px] md:p-7 ${componentBorderClasses[selected]}`}
           role="region"
           aria-labelledby="framework-detail-heading"
         >

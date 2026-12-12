@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Container } from "../components/layout/Container";
 import { Section } from "../components/layout/Section";
@@ -29,50 +30,56 @@ export function Philosophy() {
         </Container>
       </Section>
 
-      {philosophyContent.sections.map((item) => (
-        <Section className="!py-6 sm:!py-8" key={item.number}>
-          <Container>
-            <Reveal>
-              <p className="font-body text-sm font-medium tracking-wide text-muted">
-                {item.number}
-              </p>
-              <h2 className="mt-2 max-w-3xl font-heading text-2xl font-semibold tracking-tight text-charcoal sm:text-3xl">
-                {item.title}
-              </h2>
-              <p className="mt-4 max-w-3xl font-body text-base leading-7 text-charcoal sm:text-lg sm:leading-8">
-                {item.text}
-              </p>
-            </Reveal>
-          </Container>
-        </Section>
-      ))}
+      <Section className="!py-6 sm:!py-8">
+        <Container>
+          <div className="grid gap-8 md:grid-cols-2 md:gap-x-12 md:gap-y-10">
+            {philosophyContent.sections.map((item) => (
+              <Reveal key={item.number}>
+                <article className="h-full border-t border-charcoal/15 pt-6">
+                  <p className="font-body text-xs font-medium tracking-wider text-muted">
+                    {item.number}
+                  </p>
+                  <h2 className="mt-2 font-heading text-xl font-semibold tracking-tight text-charcoal sm:text-2xl">
+                    {item.title}
+                  </h2>
+                  <p className="mt-3 font-body text-base leading-7 text-charcoal">
+                    {item.text}
+                  </p>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </Container>
+      </Section>
 
       <Section className="!py-8 sm:!py-12">
         <Container>
-          <div
-            aria-label={philosophyContent.model.ariaLabel}
-            className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-2"
-            role="group"
-          >
-            {philosophyContent.model.items.map((item, index) => (
-              <div className="flex min-w-0 flex-col items-center gap-3 sm:flex-row" key={item.label}>
-                {index > 0 && (
-                  <span aria-hidden="true" className="font-heading text-2xl text-charcoal">
-                    {index < 3 ? "+" : "→"}
+          <div className="rounded-xl border border-charcoal/15 bg-paper/50 p-5 sm:p-7">
+            <div
+              aria-label={philosophyContent.model.ariaLabel}
+              className="flex flex-col items-stretch gap-3 lg:flex-row lg:flex-wrap lg:items-center lg:justify-between lg:gap-2"
+              role="group"
+            >
+              {philosophyContent.model.items.map((item, index) => (
+                <div className="flex min-w-0 flex-col items-center gap-3 lg:flex-row" key={item.label}>
+                  {index > 0 && (
+                    <span aria-hidden="true" className="font-heading text-2xl text-charcoal">
+                      {index < 3 ? "+" : "→"}
+                    </span>
+                  )}
+                  <span
+                    className={`inline-flex min-h-12 w-full items-center justify-center rounded-full border-2 px-4 py-2 text-center font-body text-sm font-medium lg:w-auto lg:whitespace-nowrap ${modelAccentClasses[item.accent]}`}
+                  >
+                    {item.label}
                   </span>
-                )}
-                <span
-                  className={`inline-flex min-h-12 w-full items-center justify-center rounded-full border-2 px-4 py-2 text-center font-body text-sm font-medium sm:w-auto sm:whitespace-nowrap ${modelAccentClasses[item.accent]}`}
-                >
-                  {item.label}
-                </span>
-              </div>
-            ))}
+                </div>
+              ))}
+            </div>
+            <p className="mt-5 text-sm leading-6 text-muted">{philosophyContent.model.note}</p>
+            <p className="mt-2 max-w-3xl text-base leading-7 text-charcoal">
+              {philosophyContent.model.text}
+            </p>
           </div>
-          <p className="mt-4 text-sm leading-6 text-muted">{philosophyContent.model.note}</p>
-          <p className="mt-3 max-w-3xl text-base leading-7 text-charcoal">
-            {philosophyContent.model.text}
-          </p>
         </Container>
       </Section>
 
@@ -119,10 +126,15 @@ export function Philosophy() {
       <Section className="!pt-6 sm:!pt-8">
         <Container>
           <Link
-            className="inline-flex min-h-12 items-center justify-center rounded-md bg-charcoal px-5 font-body text-sm font-medium text-ivory transition-colors hover:bg-charcoal/90 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-charcoal motion-reduce:transition-none"
+            className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-charcoal px-5 font-body text-sm font-medium text-ivory transition-all hover:bg-charcoal/90 active:scale-[0.99] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-charcoal motion-reduce:transition-none"
             to="/framework"
           >
-            {philosophyContent.cta}
+            <span>{philosophyContent.cta}</span>
+            <ArrowRight
+              aria-hidden="true"
+              className="transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none"
+              size={16}
+            />
           </Link>
         </Container>
       </Section>

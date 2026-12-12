@@ -15,7 +15,7 @@ export function Navbar() {
       <Container className="flex min-h-16 items-center justify-between gap-4">
         <Link
           aria-label={`${siteName} home`}
-          className="shrink-0 font-heading text-lg font-semibold tracking-tight text-charcoal focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-charcoal"
+          className="shrink-0 font-heading text-lg font-semibold tracking-tight text-charcoal transition-opacity hover:opacity-80 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-charcoal"
           to="/"
         >
           {siteName}
@@ -24,8 +24,10 @@ export function Navbar() {
           {navItems.map((item) => (
             <NavLink
               className={({ isActive }) =>
-                `whitespace-nowrap font-body text-sm transition-colors hover:text-muted focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-charcoal ${
-                  isActive ? "text-charcoal" : "text-muted"
+                `whitespace-nowrap font-body text-sm transition-colors hover:text-charcoal focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-charcoal ${
+                  isActive
+                    ? "font-medium text-charcoal underline decoration-charcoal/45 underline-offset-8"
+                    : "text-muted"
                 }`
               }
               key={item.href}
@@ -35,7 +37,7 @@ export function Navbar() {
             </NavLink>
           ))}
           <Link
-            className="whitespace-nowrap rounded-md bg-charcoal px-4 py-2.5 font-body text-sm font-medium text-ivory transition-colors hover:bg-charcoal/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal motion-reduce:transition-none"
+            className="whitespace-nowrap rounded-md bg-charcoal px-4 py-2.5 font-body text-sm font-medium text-ivory transition-all hover:bg-charcoal/90 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal motion-reduce:transition-none"
             to="/framework"
           >
             Explore {frameworkName}

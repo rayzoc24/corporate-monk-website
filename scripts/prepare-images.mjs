@@ -1,10 +1,12 @@
-import { mkdir } from "node:fs/promises";
+import { mkdir, stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const imageDirectory = path.join(root, "src", "assets", "images");
+const stimuliSheetPath = path.join(root, "src", "assets", "source", "stimuli", "sheet.png");
+const stimuliOutDirectory = path.join(root, "public", "stimuli");
 
 async function writeWebp(input, output, maxWidth, extract, removePaper = false) {
   const image = sharp(path.join(imageDirectory, input));
@@ -112,3 +114,42 @@ await writeWebp("dimensions-strip.jpeg", "icon-emotions.webp", 600, {
   top: 0,
   height: stripMetadata.height,
 }, true);
+
+await mkdir(stimuliOutDirectory, { recursive: true });
+
+const sheetMetadata = await sharp(stimuliSheetPath).metadata();
+if (!sheetMetadata.width || !sheetMetadata.height) {
+  throw new Error("Could not read dimensions for src/assets/source/stimuli/sheet.png.");
+}
+
+const scaleX = sheetMetadata.width / 1536;
+const scaleY = sheetMetadata.height / 1024;
+const stimulusCrops = [
+  { name: "forest-path.webp", left: 48, top: 50, size: 430 },
+  { name: "lighthouse.webp", left: 553, top: 50, size: 430 },
+  { name: "open-door.webp", left: 1056, top: 51, size: 430 },
+  { name: "river.webp", left: 47, top: 534, size: 430 },
+  { name: "crowd.webp", left: 554, top: 534, size: 430 },
+  { name: "hilltop-tree.webp", left: 1056, top: 534, size: 430 },
+];
+
+for (const crop of stimulusCrops) {
+  const extractBox = {
+    left: Math.round(crop.left * scaleX),
+    top: Math.round(crop.top * scaleY),
+    width: Math.round(crop.size * scaleX),
+    height: Math.round(crop.size * scaleY),
+  };
+  const outPath = path.join(stimuliOutDirectory, crop.name);
+
+  await sharp(stimuliSheetPath)
+    .extract(extractBox)
+    .resize(640, 640)
+    .webp({ quality: 82, effort: 5 })
+    .toFile(outPath);
+
+  const [meta, fileStats] = await Promise.all([sharp(outPath).metadata(), stat(outPath)]);
+  console.log(
+    `stimuli/${crop.name}: ${meta.width}x${meta.height}, ${(fileStats.size / 1024).toFixed(1)} KB`,
+  );
+}
