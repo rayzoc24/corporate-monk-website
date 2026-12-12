@@ -4,6 +4,8 @@ import { ImageRound, type ImageRoundResult } from "../components/assessment/Imag
 import { LeadCaptureForm } from "../components/assessment/LeadCaptureForm";
 import { ProgressBar } from "../components/assessment/ProgressBar";
 import { QuestionCard } from "../components/assessment/QuestionCard";
+import { CoherenceReport } from "../components/assessment/CoherenceReport";
+import { ReportLoadingSkeleton } from "../components/assessment/ReportLoadingSkeleton";
 import { ResultsView } from "../components/assessment/ResultsView";
 import { Container } from "../components/layout/Container";
 import { Section } from "../components/layout/Section";
@@ -14,10 +16,12 @@ import { productName } from "../data/site";
 import { usePageMetadata } from "../hooks/usePageMetadata";
 import { loadQuestions } from "../lib/loadQuestions";
 import {
+  buildAssessmentPayload,
   submitAssessmentToSheets,
   type AssessmentContact,
   type SubmissionStatus,
 } from "../lib/submitAssessment";
+import { fetchCoherenceReport, type ReportState } from "../lib/generateReport";
 import type { Question } from "../types/question";
 
 type DemoPhase = "intro" | "loading" | "error" | "questions" | "capture" | "results";
@@ -42,6 +46,8 @@ export function Assessment() {
   const [runKey, setRunKey] = useState(0);
   const [errorMessage, setErrorMessage] = useState<string>("");
   const [submissionStatus, setSubmissionStatus] = useState<SubmissionStatus>("idle");
+  const [reportState, setReportState] = useState<ReportState>({ status: "idle" });
+  const [contact, setContact] = useState<AssessmentContact | null>(null);
 
   const { header, demo, tseConcept } = assessmentContent;
   const activeQuestion = questions[currentIndex];
@@ -72,9 +78,20 @@ export function Assessment() {
 
   async function handleCaptureSubmit(contact: AssessmentContact) {
     setSubmissionStatus("saving");
-    const status = await submitAssessmentToSheets(questions, answers, imageResults, contact);
-    setSubmissionStatus(status);
-    setPhase("results");
+    setReportState({ status: "loading" });
+    setContact(contact);
+    setPhase("results"); // transition immediately (Req 2.2)
+
+    const payload = buildAssessmentPayload(questions, answers, imageResults, contact);
+
+    // Fire both in parallel (Req 2.1)
+    const [sheetsStatus, report] = await Promise.all([
+      submitAssessmentToSheets(questions, answers, imageResults, contact),
+      fetchCoherenceReport(payload),
+    ]);
+
+    setSubmissionStatus(sheetsStatus);
+    setReportState(report);
   }
 
   function handleAdvance() {
@@ -112,6 +129,8 @@ export function Assessment() {
     setRunKey((prev) => prev + 1);
     setCurrentIndex(0);
     setSubmissionStatus("idle");
+    setReportState({ status: "idle" });
+    setContact(null);
     setPhase("questions");
   }
 
@@ -276,12 +295,39 @@ export function Assessment() {
                       Could not save responses remotely, but your summary is shown below.
                     </p>
                   )}
-                  <ResultsView
-                    answers={answers}
-                    imageResults={imageResults}
-                    onRestart={handleRestart}
-                    questions={questions}
-                  />
+
+                  {/* Report section */}
+                  {reportState.status === "loading" && <ReportLoadingSkeleton />}
+                  {reportState.status === "success" && contact && (
+                    <CoherenceReport report={reportState.data} contactName={contact.name} />
+                  )}
+                  {reportState.status === "fallback" && (
+                    <p className="font-body text-sm text-muted">
+                      A personalised reflection is not available right now.
+                    </p>
+                  )}
+
+                  {/* Raw answers — always visible */}
+                  {reportState.status === "success" ? (
+                    <details>
+                      <summary className="cursor-pointer font-body text-sm text-muted mb-4">
+                        Your responses
+                      </summary>
+                      <ResultsView
+                        answers={answers}
+                        imageResults={imageResults}
+                        onRestart={handleRestart}
+                        questions={questions}
+                      />
+                    </details>
+                  ) : (
+                    <ResultsView
+                      answers={answers}
+                      imageResults={imageResults}
+                      onRestart={handleRestart}
+                      questions={questions}
+                    />
+                  )}
                 </>
               )}
             </div>
