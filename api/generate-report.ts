@@ -248,7 +248,7 @@ export async function callGemini(
     throw new Error("GEMINI_API_KEY is not set");
   }
 
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`;
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
 
   const body = {
     systemInstruction: { parts: [{ text: systemPrompt }] },
@@ -397,21 +397,29 @@ export default async function handler(
     rawText = geminiKey
       ? await callGemini(systemPrompt, userPrompt)
       : await callOpenAI(systemPrompt, userPrompt);
-  } catch {
+  } catch (err) {
+    console.error("[generate-report] LLM call failed:", err);
     res.status(502).json({ error: "report_unavailable", reason: "llm_error" });
     return;
   }
 
   // 4. Parse and validate LLM output (Requirement 1.10)
+  const cleanedText = rawText
+    .trim()
+    .replace(/^```(?:json)?\s*/i, "")
+    .replace(/\s*```$/, "");
+
   let parsed2: ReturnType<typeof reportPayloadSchema.safeParse>;
   try {
-    parsed2 = reportPayloadSchema.safeParse(JSON.parse(rawText));
-  } catch {
+    parsed2 = reportPayloadSchema.safeParse(JSON.parse(cleanedText));
+  } catch (err) {
+    console.error("[generate-report] JSON parse failed:", err, rawText);
     res.status(502).json({ error: "report_unavailable", reason: "llm_error" });
     return;
   }
 
   if (!parsed2.success) {
+    console.error("[generate-report] Schema validation failed:", parsed2.error.flatten());
     res.status(502).json({ error: "report_unavailable", reason: "llm_error" });
     return;
   }
